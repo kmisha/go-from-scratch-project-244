@@ -24,9 +24,29 @@ make build
 
 ## Использование
 
-[Сравнение плоских JSON-файлов](docs/flat.cast)
+```bash
+./bin/gendiff testdata/fixture/file1.json testdata/fixture/file2.json
+./bin/gendiff -f plain testdata/fixture/before.yaml testdata/fixture/after.yaml
+./bin/gendiff --format json testdata/fixture/before.json testdata/fixture/after.yaml
+```
 
-Запись в формате asciicast можно воспроизвести командой `asciinema play docs/flat.cast`.
+По умолчанию `stylish` показывает дерево. Знак `-` отмечает старое значение, `+` отмечает новое. Формат `plain` перечисляет изменения по путям ключей. Формат `json` возвращает упорядоченный массив узлов с полями `key`, `type`, `oldValue`, `newValue` и вложенными `children`.
+
+Из Go вызовите `code.GenDiff(path1, path2, format)`. Пустое имя формата выбирает `stylish`. Поддерживаются файлы с расширениями .json, .yml и .yaml с объектом на верхнем уровне.
+
+## Записи запусков
+
+- [Плоский JSON](docs/flat.cast)
+- [Плоский YAML](docs/yaml.cast)
+- [Вложенные объекты](docs/nested.cast)
+- [Текстовый отчёт](docs/plain.cast)
+- [Вывод JSON](docs/json.cast)
+
+Воспроизведите запись командой `asciinema play docs/flat.cast`, подставив нужное имя файла.
+
+## Проверки
+
+`make test` запускает тесты. Команда `make test-coverage` проверяет покрытие библиотеки и внутренних пакетов с порогом 80%. Для `make lint` нужен golangci-lint v2 в PATH или bin/.
 
 ---
 

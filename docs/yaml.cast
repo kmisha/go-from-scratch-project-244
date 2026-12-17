@@ -1,0 +1,4 @@
+{"version": 2, "width": 100, "height": 32, "title": "gendiff yaml"}
+[0.0, "o", "$ ./bin/gendiff testdata/fixture/file1.yaml testdata/fixture/file2.yml\r\n"]
+[0.863, "o", "{\r\n  - follow: false\r\n    host: hexlet.io\r\n  - proxy: 123.234.53.22\r\n  - timeout: 50\r\n  + timeout: 20\r\n  + verbose: true\r\n}\r\n"]
+[2.872, "o", "$ "]

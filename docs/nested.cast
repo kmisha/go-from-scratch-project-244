@@ -1,0 +1,4 @@
+{"version": 2, "width": 100, "height": 32, "title": "gendiff nested"}
+[0.0, "o", "$ ./bin/gendiff testdata/fixture/before.json testdata/fixture/after.yaml\r\n"]
+[0.618, "o", "{\r\n    db: {\r\n      - debug: true\r\n      - host: localhost\r\n      + host: example.com\r\n        port: 80\r\n      + timeout: 10\r\n    }\r\n  + new: {\r\n        key: false\r\n    }\r\n  - obsolete: {\r\n        key: null\r\n    }\r\n    same: null\r\n}\r\n"]
+[2.625, "o", "$ "]

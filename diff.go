@@ -1,36 +1,29 @@
 package code
 
 import (
+	"code/internal/model"
 	"encoding/json"
 	"maps"
 	"slices"
 )
 
-type change struct {
-	Key      string   `json:"key"`
-	Type     string   `json:"type"`
-	Old      any      `json:"oldValue"`
-	New      any      `json:"newValue"`
-	Children []change `json:"children,omitempty"`
-}
-
-func compare(a, b map[string]any) []change {
+func compare(a, b map[string]any) []model.Change {
 	keys := maps.Clone(a)
 	maps.Copy(keys, b)
-	result := make([]change, 0, len(keys))
+	result := make([]model.Change, 0, len(keys))
 	for _, key := range slices.Sorted(maps.Keys(keys)) {
 		old, had := a[key]
 		curr, has := b[key]
 		left, lok := old.(map[string]any)
 		right, rok := curr.(map[string]any)
-		item := change{Key: key, Old: old, New: curr}
+		item := model.Change{Key: key, Old: old, New: curr}
 		switch {
 		case !had:
 			item.Type = "added"
 		case !has:
 			item.Type = "removed"
 		case lok && rok:
-			item = change{Key: key, Type: "nested", Children: compare(left, right)}
+			item = model.Change{Key: key, Type: "nested", Children: compare(left, right)}
 		case equal(old, curr):
 			item.Type = "unchanged"
 		default:
