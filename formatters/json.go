@@ -6,6 +6,6 @@ import (
 )
 
 func asJSON(diff []model.Change) (string, error) {
-	b, err := json.MarshalIndent(diff, "", "  ")
+	b, err := json.MarshalIndent(map[string][]model.Change{"diff": diff}, "", "  ")
 	return string(b), err
 }

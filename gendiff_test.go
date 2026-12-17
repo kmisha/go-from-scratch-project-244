@@ -46,7 +46,7 @@ func TestErrors(t *testing.T) {
 }
 
 func TestJSON(t *testing.T) {
-	expected := `[
+	expected := `{"diff":[
  {"key":"db","type":"nested","oldValue":null,"newValue":null,"children":[
  {"key":"debug","type":"removed","oldValue":true,"newValue":null},
  {"key":"host","type":"changed","oldValue":"localhost","newValue":"example.com"},
@@ -55,7 +55,7 @@ func TestJSON(t *testing.T) {
  {"key":"new","type":"added","oldValue":null,"newValue":{"key":false}},
  {"key":"obsolete","type":"removed","oldValue":{"key":null},"newValue":null},
  {"key":"same","type":"unchanged","oldValue":null,"newValue":null}
- ]`
+ ]}`
 	for _, ext := range []string{"json", "yaml"} {
 		t.Run(ext, func(t *testing.T) {
 			result, err := code.GenDiff("testdata/fixture/before."+ext, "testdata/fixture/after."+ext, code.JSON)
