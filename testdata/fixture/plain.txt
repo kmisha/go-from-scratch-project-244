@@ -1,0 +1,5 @@
+Property 'db.debug' was removed
+Property 'db.host' was updated. From 'localhost' to 'example.com'
+Property 'db.timeout' was added with value: 10
+Property 'new' was added with value: [complex value]
+Property 'obsolete' was removed

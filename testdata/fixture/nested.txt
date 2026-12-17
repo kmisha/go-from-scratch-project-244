@@ -1,0 +1,16 @@
+{
+    db: {
+      - debug: true
+      - host: localhost
+      + host: example.com
+        port: 80
+      + timeout: 10
+    }
+  + new: {
+        key: false
+    }
+  - obsolete: {
+        key: null
+    }
+    same: null
+}

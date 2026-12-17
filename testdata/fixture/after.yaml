@@ -1,0 +1,7 @@
+db:
+  host: example.com
+  port: 80
+  timeout: 10
+new:
+  key: false
+same: null

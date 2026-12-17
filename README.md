@@ -1,5 +1,6 @@
 # Вычислитель отличий на Go
 
+[![CI](https://github.com/kmisha/go-from-scratch-project-244/actions/workflows/ci.yml/badge.svg)](https://github.com/kmisha/go-from-scratch-project-244/actions/workflows/ci.yml)
 [![hexlet-check](https://github.com/kmisha/go-from-scratch-project-244/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/kmisha/go-from-scratch-project-244/actions)
 
 Консольная утилита для сравнения вложенных структур (JSON, YAML)
@@ -13,16 +14,19 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Установите Go 1.26 или новее и Make.
 
 ```bash
 git clone https://github.com/kmisha/go-from-scratch-project-244.git
 cd go-from-scratch-project-244
+make build
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+[Сравнение плоских JSON-файлов](docs/flat.cast)
+
+Запись в формате asciicast можно воспроизвести командой `asciinema play docs/flat.cast`.
 
 ---
 
